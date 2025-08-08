@@ -1,0 +1,13 @@
+# 這是一個範例檔案
+# 實際使用時，請將您的 Linux kernel Image 檔案重新命名為 "Image"
+# 或使用命令列參數指定檔案路徑
+
+# Linux kernel Image 檔案通常是：
+# - 未壓縮的 kernel binary
+# - 大小約 5-20 MB
+# - 由 Linux kernel 編譯產生
+
+# 範例使用：
+# 1. 將您的 kernel Image 檔案放在此目錄
+# 2. 確保檔名為 "Image" 或使用參數指定
+# 3. 執行 make_uimage.exe 進行轉換

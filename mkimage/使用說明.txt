@@ -1,0 +1,101 @@
+uImage Generator Tool - 使用說明
+=====================================
+
+📋 專案概述
+-----------
+本工具可在 Windows 環境中將 Linux Image 檔自動轉換為 uImage，支援 U-Boot 使用。
+
+📁 檔案說明
+-----------
+make_uimage.py      - 主要 Python 腳本
+test_script.py      - 測試腳本
+setup_venv.bat      - 虛擬環境設置 (批次檔版本)
+setup_venv.ps1      - 虛擬環境設置 (PowerShell 版本)
+build_exe.bat       - 打包腳本
+requirements.txt    - Python 依賴清單
+README.md          - 詳細說明文檔
+Image.example      - 範例檔案說明
+
+🚀 快速開始
+-----------
+
+步驟 1: 設置虛擬環境
+方法 A (推薦): 執行 PowerShell 腳本
+   .\setup_venv.ps1
+
+方法 B: 執行批次檔
+   .\setup_venv.bat
+
+方法 C: 手動設置
+   python -m venv venv
+   venv\Scripts\activate
+   pip install pyinstaller
+
+步驟 2: 測試功能
+   venv\Scripts\activate
+   python test_script.py
+
+步驟 3: 取得 mkimage.exe
+   - 從 MSYS2 安裝: pacman -S mingw-w64-x86_64-uboot-tools
+   - 檔案位置: C:\msys64\mingw64\bin\mkimage.exe
+   - 複製到專案目錄
+
+步驟 4: 準備 Image 檔案
+   - 將 Linux kernel Image 檔案放入專案目錄
+   - 檔名為 "Image" 或使用參數指定
+
+步驟 5: 執行轉換
+方法 A: 使用 Python 腳本
+   venv\Scripts\activate
+   python make_uimage.py
+
+方法 B: 打包成 EXE 後使用
+   .\build_exe.bat
+   dist\make_uimage.exe
+
+🔧 進階使用
+-----------
+
+指定輸入檔案:
+   python make_uimage.py my_kernel.img
+
+指定輸出檔案:
+   python make_uimage.py -o my_uimage.bin
+
+查看說明:
+   python make_uimage.py --help
+
+🛠️ 故障排除
+-----------
+
+問題: Python 未安裝
+解決: 從 https://www.python.org/downloads/ 下載安裝
+
+問題: 虛擬環境創建失敗
+解決: 確保有足夠磁碟空間和權限
+
+問題: 找不到 mkimage.exe
+解決: 確保 mkimage.exe 在同一目錄下
+
+問題: 找不到 Image 檔案
+解決: 確保 Image 檔案存在或使用正確路徑
+
+問題: 轉換失敗
+解決: 檢查 Image 檔案是否為有效的 kernel image
+
+📞 技術支援
+-----------
+1. 檢查 README.md 的詳細說明
+2. 執行 test_script.py 檢查環境
+3. 確認所有必要檔案都存在
+4. 檢查錯誤訊息內容
+
+🎯 最終目標檔案結構
+-------------------
+your-deployment-folder/
+├── make_uimage.exe    ← 主程式 (從 dist/ 複製)
+├── mkimage.exe        ← U-Boot 工具 (另外取得)
+└── Image              ← 使用者的 kernel image
+
+執行: 雙擊 make_uimage.exe 或命令列執行
+結果: 產生 uImage 檔案
